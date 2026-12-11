@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>アジング消耗品カタログ｜パーティー・撮影・イベント衣装カタログ</title>
-<meta name="description" content="大人のコスチュームをカタログ形式で紹介。サンタコス、メイド風、バニー風、パーティードレスなど、イベント・撮影・記念日に映える衣装を集めました。">
+<title>アジング消耗品カタログ｜大阪湾ライトゲーム</title>
+<meta name="description" content="大阪湾のアジング・ライトゲーム向け消耗品カタログ。ワーム、サルカンなどのフリマ出品商品と、楽天市場のおすすめ道具を紹介します。">
 <style>
   :root{
-    --pink:#e75480; --pink-dark:#c73e68; --pink-light:#fff0f5; --pink-mid:#ffd6e4;
-    --ink:#3d2c35; --muted:#8a6d7a; --card:#ffffff; --bg:#fff7fa;
-    --radius:18px; --shadow:0 6px 24px rgba(231,84,128,.14);
+    --pink:#1d6fb8; --pink-dark:#155a96; --pink-light:#eef6fd; --pink-mid:#c7e2f5;
+    --ink:#22303c; --muted:#5f7484; --card:#ffffff; --bg:#f5f9fc;
+    --radius:18px; --shadow:0 6px 24px rgba(29,111,184,.14);
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
@@ -17,7 +17,7 @@
   a{color:inherit;}
 
   header{
-    background:linear-gradient(135deg,#ff8fab 0%,var(--pink) 55%,#b83a5e 100%);
+    background:linear-gradient(135deg,#4aa3df 0%,var(--pink) 55%,#0f4c81 100%);
     color:#fff; text-align:center; padding:44px 20px 36px;
   }
   header .icon{font-size:44px; line-height:1;}
@@ -30,7 +30,7 @@
   }
 
   .toolbar{
-    position:sticky; top:0; z-index:10; background:rgba(255,247,250,.94);
+    position:sticky; top:0; z-index:10; background:rgba(245,249,252,.94);
     backdrop-filter:blur(6px); border-bottom:1px solid var(--pink-mid);
     padding:14px 16px 12px;
   }
@@ -63,14 +63,14 @@
        border-radius:999px; padding:2px 10px;}
   .card h2{font-size:16px; line-height:1.45;}
   .card .shop{font-size:12px; color:var(--muted);}
-  .card .desc{font-size:13.5px; color:#5c4652; flex:1;}
+  .card .desc{font-size:13.5px; color:#405463; flex:1;}
   .buy-btn{
     display:block; text-align:center; text-decoration:none; font-weight:800; font-size:15px;
-    background:linear-gradient(135deg,#ff8fab,var(--pink)); color:#fff;
+    background:linear-gradient(135deg,#4aa3df,var(--pink)); color:#fff;
     border-radius:999px; padding:12px 10px; margin-top:6px;
-    box-shadow:0 4px 14px rgba(231,84,128,.35); transition:transform .12s, box-shadow .12s;
+    box-shadow:0 4px 14px rgba(29,111,184,.35); transition:transform .12s, box-shadow .12s;
   }
-  .buy-btn:hover{transform:translateY(-2px); box-shadow:0 8px 20px rgba(231,84,128,.4);}
+  .buy-btn:hover{transform:translateY(-2px); box-shadow:0 8px 20px rgba(29,111,184,.4);}
   .buy-btn small{display:block; font-size:10.5px; font-weight:600; opacity:.9;}
 
   .empty{text-align:center; color:var(--muted); padding:56px 16px; font-size:15px;}
@@ -96,7 +96,7 @@
 
 <div class="toolbar">
   <div class="toolbar-inner">
-    <input class="search" id="search" type="search" placeholder="道具を検索 / Search tackle" aria-label="衣装を検索">
+    <input class="search" id="search" type="search" placeholder="道具を検索 / Search tackle" aria-label="道具を検索">
     <div class="filters" id="filters"></div>
   </div>
 </div>
@@ -105,7 +105,7 @@
   <p class="count" id="count"></p>
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty" hidden>
-    <span class="big">🎀</span>
+    <span class="big">🎣</span>
     このジャンルは準備中です。<br>近いうちに追加するのでお楽しみに。
   </div>
 </main>
@@ -128,138 +128,108 @@ const GENRES = ["すべて", "フリマ出品中", "ワーム", "小物", "お�
 
 const PRODUCTS = [
   {
-    name: "選べるサンタコス 全18デザイン",
-    shop: "dazzy store（デイジーストア）",
-    genres: ["サンタ"],
-    img: "./dazzy-santa.jpg",
-    desc: "赤・黒・白から選べる18デザイン。クリスマスの夜、彼氏と二人きりのパーティーで着たら…きっと目が離せなくなる一着💋 自分に似合う形が見つかるはず。",
-    link: "https://hb.afl.rakuten.co.jp/ichiba/5abebfdf.409165e7.5abebfe0.1b6c9eb5/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flouise-bq%2Fwp91001%2F&link_type=hybrid_url&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJoeWJyaWRfdXJsIiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MSwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9"
+    "name": "シャッドテールワーム 50mm 10本セット",
+    "shop": "Yahoo!フリマ出品中",
+    "genres": [
+      "フリマ出品中",
+      "ワーム"
+    ],
+    "img": "./worm.jpg",
+    "desc": "アジング定番のシャッドテール・リブボディ。写真はサンプル1本で、お届けは10本です。ジグヘッド・ラインは付属しません。価格・在庫は商品ページでご確認ください。",
+    "link": "https://paypayfleamarket.yahoo.co.jp/item/z743375274",
+    "btn": "Yahoo!フリマで見る",
+    "note": "自分で出品中"
   },
   {
-    name: "サンタコスチューム 4点セット（トップス＋スカート）",
-    shop: "AZ World 2号店",
-    genres: ["サンタ"],
-    img: "./az-santa.jpg",
-    desc: "必要なものが全部そろった4点セット。クリスマスの夜にこれ着て出てきたら、彼氏もいちころ💋 室内パーティーや撮影にもぴったり。",
-    link: "https://hb.afl.rakuten.co.jp/ichiba/5abec640.e4900f82.5abec641.2bad9c9c/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fazworld02%2Fp261116185%2F&link_type=hybrid_url&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJoeWJyaWRfdXJsIiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MSwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9"
+    "name": "スナップ付きサルカン 5号 25個セット",
+    "shop": "Yahoo!フリマ出品中",
+    "genres": [
+      "フリマ出品中",
+      "小物"
+    ],
+    "img": "./swivel.jpg",
+    "desc": "ルアー交換がラクになるスナップ付き。写真はサンプルで、お届けは25個です。ルアー・ラインは付属しません。価格・在庫は商品ページでご確認ください。",
+    "link": "https://paypayfleamarket.yahoo.co.jp/item/z743336906",
+    "btn": "Yahoo!フリマで見る",
+    "note": "自分で出品中"
   },
   {
-    name: "サンタ衣装 ケープ付き／ベルト付きワンピース（帽子付き）",
-    shop: "NEMオンラインショップ",
-    genres: ["サンタ", "ドレス"],
-    img: "./nem-santa.jpg",
-    desc: "ふんわりケープの可愛いタイプと、すっきりベルトの大人可愛いタイプ。サイズ展開が幅広いから、体型に合わせて選びやすいのも嬉しいところ🎄",
-    link: "https://a.r10.to/h5IowF"
+    "name": "ジャッカル ペケリング 2.5インチ 8本入",
+    "shop": "ジャッカル（楽天市場）",
+    "genres": [
+      "ワーム",
+      "おすすめ道具"
+    ],
+    "img": "./peke.jpg",
+    "desc": "有名どころの定番ワーム。初心者の最初の1袋にもおすすめです。カラーや在庫は商品ページでご確認ください。",
+    "link": "https://hb.afl.rakuten.co.jp/ichiba/5aaca916.374450a7.5aaca917.d0475282/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbacklash%2F4525807220759%2F&link_type=hybrid_url&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJoeWJyaWRfdXJsIiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MSwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9",
+    "btn": "楽天市場で見る",
+    "note": "#PR 広告リンク"
   },
   {
-    name: "サンタ／トナカイ 選べる13タイプ フルセット",
-    shop: "ボディーライン（LunaBelle）",
-    genres: ["サンタ", "ペア・お揃い"],
-    img: "./bodyline-santa.jpg",
-    desc: "定番サンタからトナカイまで13タイプ。友達や彼氏とお揃い・ペアで着ると写真映え倍増📸 帽子や小物付きでコーデがすぐ完成。",
-    link: "https://a.r10.to/hFhhrs"
-  },
-  {
-    name: "サンタワンピース クリスマスドレス",
-    shop: "fully fully",
-    genres: ["サンタ", "ドレス"],
-    img: "https://image.rakuten.co.jp/fullyfully/cabinet/topfashion/santa01/tf-imgrc0069228850.jpg",
-    desc: "ワンピース一枚でサンタコーデが完成するお手軽タイプ。忘年会やクリスマスパーティーの主役衣装に🎅",
-    link: "https://a.r10.to/hFKXz1"
-  },
-  {
-    name: "milicross ロングスカート サンタワンピース 4点セット",
-    shop: "Mars shop",
-    genres: ["サンタ", "ドレス"],
-    img: "https://image.rakuten.co.jp/mars405/cabinet/05068837/rakuten2/re0776-1.jpg",
-    desc: "長袖＋ロング丈で寒い夜も安心、大人っぽく着こなせるサンタドレス。ベルトでウエストを締めればシルエットもきれいに✨",
-    link: "https://a.r10.to/hYgwSW"
-  },
-  {
-    name: "vanityME.×Malymoon エレガントショールサンタ 7点セット",
-    shop: "vanityME.（バニティーミー）",
-    genres: ["サンタ", "ドレス"],
-    img: "https://vanityme.itembox.design/item/images/productdetailsimage/2024_ml/ml10015-1_10_img.webp",
-    desc: "ショール付きの上品サンタ。帽子から小物まで7点そろった、ちょっと特別な夜のための一着💎 写真に残したくなる可愛さ。",
-    link: "https://a.r10.to/hgBe2U"
-  },
-  {
-    name: "メイド服 8点セット エプロン・カチューシャ付き",
-    shop: "じーいー貿易楽天市場店",
-    genres: ["メイド風"],
-    img: "https://thumbnail.image.rakuten.co.jp/@0_mall/jiyiboueki/cabinet/13086465/13204544/nvpu001-001.jpg",
-    desc: "ワンピース＋エプロン＋カチューシャまでそろった8点セット。定番メイドで写真映え抜群、パーティーの主役に🖤",
-    link: "https://a.r10.to/hgXBnt"
-  },
-  {
-    name: "メイド服 5点セット ミニ丈 ハート胸元",
-    shop: "Okina Fashion",
-    genres: ["メイド風"],
-    img: "https://thumbnail.image.rakuten.co.jp/@0_mall/okinashop/cabinet/meido001/imgrc0118472965.jpg",
-    desc: "可愛い定番メイドの5点セット。ミニ丈で脚長効果も、彼氏の前で着たらドキッとさせちゃうかも💋",
-    link: "https://a.r10.to/hPyVP1"
-  },
-  {
-    name: "クラシカル メイドドレス ロング 英国風",
-    shop: "BACKYARD FAMILY 雑貨タウン",
-    genres: ["メイド風", "ドレス"],
-    img: "https://thumbnail.image.rakuten.co.jp/@0_mall/lucky13/cabinet/main11/kcp01.jpg",
-    desc: "ロング丈の上品クラシカルメイド。長袖・半袖から選べて、喫茶店風の世界観に浸れる一着☕",
-    link: "https://a.r10.to/hg3P32"
-  },
-  {
-    name: "メイドドレス 膝丈 エプロン付き 大きいリボン",
-    shop: "June Stage楽天市場店",
-    genres: ["メイド風"],
-    img: "https://thumbnail.image.rakuten.co.jp/@0_mall/koalastore/cabinet/12093642/cici0606-1.jpg",
-    desc: "膝丈で動きやすい舞台衣装風メイド。大きいリボンが後ろ姿まで可愛い🎀",
-    link: "https://a.r10.to/h9IsQP"
-  },
-  {
-    name: "バニー ロングドレス 総レース 5点セット",
-    shop: "ROUGE",
-    genres: ["バニー風", "ドレス"],
-    img: "https://thumbnail.image.rakuten.co.jp/@0_mall/rouge-dress/cabinet/2024hw/hw157yndzw_24nk_1_r.jpg",
-    desc: "総レースのロングドレスにうさ耳を合わせた大人バニー。上品なのにちょっとドキッとする組み合わせ💎",
-    link: "https://a.r10.to/h5Z4WS"
-  },
-  {
-    name: "パーティードレス ロング丈 袖あり 大きいサイズ",
-    shop: "Retica",
-    genres: ["ドレス"],
-    img: "https://thumbnail.image.rakuten.co.jp/@0_mall/mwfashion/cabinet/09270787/sashikae/imgrc0116441335.jpg",
-    desc: "結婚式・二次会の定番ロングドレス。袖ありで上品、サイズ展開も幅広い✨",
-    link: "https://a.r10.to/hYvWMo"
-  },
-  {
-    name: "オケージョンドレス 袖あり ロング 体型カバー",
-    shop: "HUG.U",
-    genres: ["ドレス"],
-    img: "https://thumbnail.image.rakuten.co.jp/@0_mall/hhh-style/cabinet/60306/d189-1m.jpg",
-    desc: "きれいめロングワンピース。普段使いにも行事にも、着回し力の高い一着🖤",
-    link: "https://a.r10.to/hROaBa"
-  },
-  {
-    name: "パーティードレス ロング丈 袖あり 結婚式ドレス",
-    shop: "GIRL",
-    genres: ["ドレス"],
-    img: "https://thumbnail.image.rakuten.co.jp/@0_mall/girl-k/cabinet/item_image/dress16/fu-576-01.jpg",
-    desc: "華やかロングドレスで特別な夜を。写真に残したくなるシルエット📸",
-    link: "https://a.r10.to/hPmVwM"
-  },
-  {
-    name: "パーティードレス ウエストタック フレア",
-    shop: "PourVous",
-    genres: ["ドレス"],
-    img: "https://thumbnail.image.rakuten.co.jp/@0_mall/auc-pourvous/cabinet/pikaso/2955/2955pk-1n.jpg",
-    desc: "ウエストタックで細見えするフレアドレス。二次会・パーティーの鉄板🎣",
-    link: "https://a.r10.to/h5fiBh"
-  },
-  {
-    name: "サンタドレス ロングワンピース",
-    shop: "June Stage楽天市場店",
-    genres: ["サンタ", "ドレス"],
-    img: "https://thumbnail.image.rakuten.co.jp/@0_mall/koalastore/cabinet/08863861/09390461/ww220531-01.jpg",
-    desc: "ロング丈で大人っぽいサンタドレス。寒い夜のパーティーでも安心🎅",
-    link: "https://a.r10.to/h5uxfg"
-  },
+    "name": "SeaBonds 赤色灯付きヘッドライト",
+    "shop": "SeaBonds（楽天市場）",
+    "genres": [
+      "小物",
+      "おすすめ道具"
+    ],
+    "img": "./headlight.jpg",
+    "desc": "夜のアジングに。魚が驚きにくい赤色灯付きで、手元の作業や足元確認に便利です。仕様・在庫は商品ページでご確認ください。",
+    "link": "https://hb.afl.rakuten.co.jp/ichiba/5aa2ebb9.41347206.5aa2ebba.7734fe5a/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fseabonds%2Fheadlight%2F&link_type=hybrid_url&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJoeWJyaWRfdXJsIiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MSwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9",
+    "btn": "楽天市場で見る",
+    "note": "#PR 広告リンク"
+  }
+];
+
+let activeGenre = "すべて";
+const grid = document.getElementById("grid");
+const empty = document.getElementById("empty");
+const count = document.getElementById("count");
+const searchInput = document.getElementById("search");
+const filtersEl = document.getElementById("filters");
+
+GENRES.forEach(g => {
+  const btn = document.createElement("button");
+  btn.className = "filter-btn" + (g === activeGenre ? " active" : "");
+  btn.textContent = g;
+  btn.addEventListener("click", () => {
+    activeGenre = g;
+    filtersEl.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b.textContent === g));
+    render();
+  });
+  filtersEl.appendChild(btn);
+});
+
+searchInput.addEventListener("input", render);
+
+function render() {
+  const q = searchInput.value.trim().toLowerCase();
+  const items = PRODUCTS.filter(p => {
+    const genreOk = activeGenre === "すべて" || p.genres.includes(activeGenre);
+    const text = (p.name + " " + p.shop + " " + p.desc + " " + p.genres.join(" ")).toLowerCase();
+    return genreOk && (!q || text.includes(q));
+  });
+
+  count.textContent = items.length + " 件の道具";
+  empty.hidden = items.length > 0;
+  grid.innerHTML = items.map(p => `
+    <article class="card">
+      <div class="thumb">🎣${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.remove()">` : ""}</div>
+      <div class="body">
+        <div class="tags">${p.genres.map(g => `<span class="tag">${g}</span>`).join("")}</div>
+        <h2>${p.name}</h2>
+        <p class="shop">${p.shop}</p>
+        <p class="desc">${p.desc}</p>
+        <a class="buy-btn" href="${p.link}" target="_blank" rel="noopener sponsored">
+          ${p.btn}
+          <small>${p.note}</small>
+        </a>
+      </div>
+    </article>
+  `).join("");
+}
+
+render();
+</script>
+</body>
+</html>
